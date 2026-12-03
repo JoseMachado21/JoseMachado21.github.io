@@ -1,817 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>José Machado | Software & Game Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root[data-theme="dark"] {
-            --bg-main: #080d1e;
-            --bg-card: rgba(18, 26, 46, 0.72);
-            --bg-nav: rgba(8, 13, 30, 0.85);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #38bdf8;
-            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-            --border: rgba(255, 255, 255, 0.09);
-            --tag-bg: rgba(56, 189, 248, 0.12);
-            --tag-text: #7dd3fc;
-            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-
-        :root[data-theme="light"] {
-            --bg-main: #f8fafc;
-            --bg-card: rgba(255, 255, 255, 0.82);
-            --bg-nav: rgba(248, 250, 252, 0.85);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --accent: #0284c7;
-            --accent-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
-            --border: #e2e8f0;
-            --tag-bg: #e0f2fe;
-            --tag-text: #0369a1;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-        }
-
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.3s, color 0.3s;
-            overflow-x: hidden;
-        }
-
-        /* FUNDO ANIMADO DE PARTÍCULAS E LINHAS */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* BARRA DE NAVEGAÇÃO */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 15px 0;
-        }
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .nav-logo {
-            font-weight: 800;
-            font-size: 1.2rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
-        .nav-links {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--accent); }
-        
-        .nav-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: border-color 0.2s;
-        }
-        .nav-btn:hover { border-color: var(--accent); }
-
-        /* CONTENTOR PRINCIPAL */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 50px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* HERO / CABEÇALHO */
-        .hero {
-            display: flex;
-            align-items: center;
-            gap: 35px;
-            margin-bottom: 70px;
-            flex-wrap: wrap;
-        }
-        .avatar-wrapper {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            padding: 4px;
-            background: var(--accent-gradient);
-            flex-shrink: 0;
-            box-shadow: var(--shadow);
-        }
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: var(--bg-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-        .hero-content { flex: 1; min-width: 280px; }
-        .badge-status {
-            display: inline-block;
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            backdrop-filter: blur(6px);
-        }
-        h1 {
-            margin: 0 0 10px 0;
-            font-size: 2.8rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.1;
-        }
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-        .hero-summary {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 25px;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        /* BOTÕES */
-        .btn-primary {
-            background: var(--accent-gradient);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
-            transition: transform 0.2s, opacity 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
-
-        .btn-secondary {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-        }
-        .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-        /* SECÇÕES */
-        .section { margin-bottom: 65px; scroll-margin-top: 80px; }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0;
-            letter-spacing: -0.5px;
-        }
-        .section-line {
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        /* TIMELINE (EXPERIÊNCIA E EDUCAÇÃO) */
-        .timeline {
-            border-left: 2px solid var(--border);
-            margin-left: 10px;
-            padding-left: 25px;
-            position: relative;
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 25px;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -32px;
-            top: 24px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 10px var(--accent);
-        }
-
-        /* CARTÕES */
-        .card {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 25px;
-            box-shadow: var(--shadow);
-            transition: transform 0.25s, border-color 0.25s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.4);
-        }
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .card-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
-        .card-subtitle { color: var(--accent); font-weight: 500; font-size: 0.9rem; margin-bottom: 12px; }
-        .card-date {
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .card p { color: var(--text-secondary); margin: 0 0 15px 0; font-size: 0.95rem; }
-
-        /* BOTÕES DE COMPROVATIVO (PROOF) */
-        .proof-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px; }
-        a.proof-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-            padding: 8px 14px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        a.proof-btn:hover {
-            background: var(--accent);
-            color: #0b0f19;
-            border-color: var(--accent);
-        }
-
-        /* GRELHAS (CERTIFICADOS, COMPETÊNCIAS, IDIOMAS) */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 20px;
-        }
-        
-        .skill-box { margin-bottom: 20px; }
-        .skill-box-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-secondary);
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-        .tag {
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: transform 0.2s;
-        }
-        .tag:hover { transform: scale(1.05); }
-
-        /* RODAPÉ */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            background: var(--bg-nav);
-            backdrop-filter: blur(8px);
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2.2rem; }
-            .nav-links a { display: none; }
-            .grid-2 { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="José Machado, Junior Software Engineer. Explore software projects, professional experience and skills in C#, .NET, Java, Kotlin and Python.">
+  <meta name="theme-color" content="#080d1e">
+  <title>José Machado | Junior Software Engineer | C# &amp; .NET</title>
+  <link rel="canonical" href="https://josemachado21.github.io/">
+  <link rel="alternate" hreflang="en" href="https://josemachado21.github.io/">
+  <link rel="alternate" hreflang="pt-PT" href="https://josemachado21.github.io/pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://josemachado21.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="José Machado">
+  <meta property="og:title" content="José Machado | Junior Software Engineer | C# &amp; .NET">
+  <meta property="og:description" content="José Machado, Junior Software Engineer. Explore software projects, professional experience and skills in C#, .NET, Java, Kotlin and Python.">
+  <meta property="og:url" content="https://josemachado21.github.io/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:image" content="https://josemachado21.github.io/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="José Machado’s portrait and professional title">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body>
-
-    <!-- FUNDO INTERATIVO DE PARTÍCULAS -->
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- BARRA DE NAVEGAÇÃO -->
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="nav-logo">JM.dev</a>
-            <div class="nav-links">
-                <a href="#experience" data-en="Experience" data-pt="Experiência">Experience</a>
-                <a href="#education" data-en="Education" data-pt="Educação">Education</a>
-                <a href="#certificates" data-en="Certificates" data-pt="Certificados">Certificates</a>
-                <a href="#skills" data-en="Skills" data-pt="Competências">Skills</a>
-                <a href="#activities" data-en="Activities" data-pt="Atividades">Activities</a>
-                <a href="#contact" data-en="Contact" data-pt="Contacto">Contact</a>
-                <button class="nav-btn" onclick="toggleLang()" id="langBtn">🇵🇹 PT</button>
-                <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container">
-
-        <!-- SECÇÃO PRINCIPAL (HERO) -->
-        <section class="hero">
-            <div class="avatar-wrapper">
-                <img src="docs/profile.jpg" alt="José Machado" class="avatar"> 
-            </div>
-            <div class="hero-content">
-                <span class="badge-status" data-en="BSc in Computer Engineering" data-pt="Licenciatura em Engenharia Informática">BSc in Computer Engineering</span>
-                <h1>José Machado</h1>
-                <div class="hero-subtitle" data-en="Computer Scientist / Computer Engineer / Software Engineer" data-pt="Cientista da Computação / Engenheiro Informático / Engenheiro de Software">Computer Scientist / Computer Engineer / Software Engineer</div>
-                <p class="hero-summary" data-en="Computer Engineering graduate passionate about building end-to-end applications and AI. Combining strong software engineering fundamentals with creative video editing, esports staff operations, and leadership skills honed as a youth football coach." data-pt="Licenciado em Engenharia Informática apaixonado pelo desenvolvimento de aplicações de ponta a ponta e IA. Combino bases sólidas de engenharia de software com edição criativa de vídeo, operações de staff em esports e competências de liderança desenvolvidas como treinador de futebol de formação.">
-                    Computer Engineering graduate passionate about building end-to-end applications and AI. Combining strong software engineering fundamentals with creative video editing, esports staff operations, and leadership skills honed as a youth football coach.
-                </p>
-                <div class="hero-actions">
-                    <a href="docs/cv.pdf" class="btn-primary" target="_blank" data-en="📄 Download Official CV" data-pt="📄 Descarregar CV Oficial">📄 Download Official CV</a>
-                    <a href="https://github.com/JoseMachado21" class="btn-secondary" target="_blank" data-en="💻 GitHub Profile" data-pt="💻 Perfil GitHub">💻 GitHub Profile</a>
-                    <a href="https://linkedin.com/in/jose-machado-282b88334" class="btn-secondary" target="_blank" data-en="💻 LinkedIn Profile" data-pt="💻 Perfil LinkedIn">💻 LinkedIn Profile</a>
-                    <a href="#contact" class="btn-secondary" data-en="✉️ Contact Me" data-pt="✉️ Contactar">✉️ Contact Me</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1. EXPERIÊNCIA PROFISSIONAL -->
-        <section id="experience" class="section">
-            <div class="section-header">
-                <h2 data-en="💼 Work Experience" data-pt="💼 Experiência Profissional">💼 Work Experience</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="card">
-                        <div>
-                            <div class="card-header">
-                                <span class="card-title" data-en="Software Developer / Programmer" data-pt="Desenvolvedor de Software / Programador">Software Developer / Programmer</span>
-                                <span class="card-date">09/2025 – 04/2026</span>
-                            </div>
-                            <div class="card-subtitle">LZ Soluções de Higiene • Vila das Aves, Portugal</div>
-                            <p data-en="Spearheaded the development of a custom Android application for stock and inventory management. Owned the full development lifecycle: UI/UX Front-end design, core logic, REST API integration, cloud database architecture, and version control." data-pt="Liderei o desenvolvimento de uma aplicação Android personalizada para gestão de stock e inventário. Fui responsável por todo o ciclo de desenvolvimento: design Front-end UI/UX, lógica principal, integração de APIs REST, arquitetura de base de dados na cloud e controlo de versões.">
-                                Spearheaded the development of a custom Android application for stock and inventory management. Owned the full development lifecycle: UI/UX Front-end design, core logic, REST API integration, cloud database architecture, and version control.
-                            </p>
-                        </div>
-                        <div class="proof-group">
-                            <a href="docs/lz_proof.pdf" class="proof-btn" target="_blank" data-en="📎 Letter of Recommendation" data-pt="📎 Carta de Recomendação">📎 Letter of Recommendation</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. FORMAÇÃO ACADÉMICA -->
-        <section id="education" class="section">
-            <div class="section-header">
-                <h2 data-en="🎓 Education" data-pt="🎓 Formação Académica">🎓 Education</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="timeline">
-                
-                <div class="timeline-item">
-                    <div class="card">
-                        <div>
-                            <div class="card-header">
-                                <span class="card-title" data-en="BSc in Computer Engineering" data-pt="Licenciatura em Engenharia Informática">BSc in Computer Engineering (Licenciatura)</span>
-                                <span class="card-date">09/2023 – 06/2026</span>
-                            </div>
-                            <div class="card-subtitle">Universidade Lusófona do Porto • Porto, Portugal</div>
-                            <p data-en="Comprehensive training in software engineering, algorithms, databases, and system architecture. Completed the degree with a distinguished final grade of <strong>17/20</strong> on the Capstone Project." data-pt="Formação sólida em engenharia de software, algoritmos, bases de dados e arquitetura de sistemas. Licenciatura concluída com destaque para a nota final de <strong>17/20</strong> no Projeto Final de Curso.">
-                                Comprehensive training in software engineering, algorithms, databases, and system architecture. Completed the degree with a distinguished final grade of <strong>17/20</strong> on the Capstone Project.
-                            </p>
-                        </div>
-                        <div class="proof-group">
-                            <a href="docs/diploma_licenciatura.pdf" class="proof-btn" target="_blank" data-en="🎓 View Degree Diploma" data-pt="🎓 Ver Diploma da Licenciatura">🎓 View Degree Diploma</a>
-                        </div>
-                        <div class="proof-group">
-                            <a href="docs/ReliveThePast.pdf" class="proof-btn" target="_blank" data-en="📎 Software Engineering Report" data-pt="📎 Relatório de Engenharia de Software">📎 Software Engineering Report</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 3. CERTIFICADOS -->
-        <section id="certificates" class="section">
-            <div class="section-header">
-                <h2 data-en="🏆 Certificates & Conferences" data-pt="🏆 Certificados e Conferências">🏆 Certificates & Conferences</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="grid-2">
-                
-                <!-- Certificado 1: NDC Porto 2023 -->
-                <div class="card">
-                    <div>
-                        <div class="card-header">
-                            <span class="card-title">NDC Porto 2023 – Volunteer Crew</span>
-                            <span class="card-date" data-en="Oct 2023" data-pt="Out 2023">Oct 2023</span>
-                        </div>
-                        <div class="card-subtitle">NDC Conferences</div>
-                        <p data-en="Certificate of Attendance and contribution as part of the Volunteer Crew at NDC Porto 2023, one of Europe's premier software developer conferences (18–20 October 2023)." data-pt="Certificado de Participação e contributo como membro da equipa de voluntários (Volunteer Crew) na NDC Porto 2023, uma das principais conferências de programação da Europa (18–20 de outubro de 2023).">Certificate of Attendance and contribution as part of the Volunteer Crew at NDC Porto 2023, one of Europe's premier software developer conferences (18–20 October 2023).</p>
-                    </div>
-                    <div class="proof-group">
-                        <a href="docs/ndc_porto_2023.pdf" class="proof-btn" target="_blank" data-en="📜 View Certificate" data-pt="📜 Ver Certificado">📜 View Certificate</a>
-                    </div>
-                </div>
-
-                <!-- Certificado 2: UP LAB - IA nas Empresas (Nemo Claw) -->
-                <div class="card">
-                    <div>
-                        <div class="card-header">
-                            <span class="card-title" data-en="UP LAB: Limitless AI in Companies" data-pt="UP LAB: IA Sem Limites nas Empresas">UP LAB: Limitless AI in Companies</span>
-                            <span class="card-date" data-en="Oct 16" data-pt="16 Out">Oct 16</span>
-                        </div>
-                        <div class="card-subtitle">Exponor – Feira Internacional do Porto</div>
-                        <p data-en="Participated in the UP LAB session dedicated to the topic: <em>&quot;Limitless AI: The Future of AI in Companies with Nemo Claw&quot;</em>." data-pt="Participação na sessão UP LAB dedicada ao tema: <em>&quot;IA Sem Limites: O Futuro da IA nas Empresas com Nemo Claw&quot;</em>.">Participated in the UP LAB session dedicated to the topic: <em>"Limitless AI: The Future of AI in Companies with Nemo Claw"</em>.</p>
-                    </div>
-                    <div class="proof-group">
-                        <a href="docs/up_lab_ai_companies.pdf" class="proof-btn" target="_blank" data-en="📜 View Certificate" data-pt="📜 Ver Certificado">📜 View Certificate</a>
-                    </div>
-                </div>
-
-                <!-- Certificado 3: UP LAB - IA no Turismo -->
-                <div class="card">
-                    <div>
-                        <div class="card-header">
-                            <span class="card-title" data-en="UP LAB: AI & Value Redefinition" data-pt="UP LAB: IA e Redefinição de Valor">UP LAB: AI & Value Redefinition</span>
-                            <span class="card-date" data-en="Oct 16" data-pt="16 Out">Oct 16</span>
-                        </div>
-                        <div class="card-subtitle">Exponor – Feira Internacional do Porto</div>
-                        <p data-en="Participated in the UP LAB session dedicated to the topic: <em>&quot;AI Will Not Replace People in Tourism. It Will Redefine Their Value&quot;</em>." data-pt="Participação na sessão UP LAB dedicada ao tema: <em>&quot;A IA Não Vai Substituir Pessoas no Turismo. Vai Redefinir o Seu Valor&quot;</em>.">Participated in the UP LAB session dedicated to the topic: <em>"AI Will Not Replace People in Tourism. It Will Redefine Their Value"</em>.</p>
-                    </div>
-                    <div class="proof-group">
-                        <a href="docs/up_lab_ai_tourism.pdf" class="proof-btn" target="_blank" data-en="📜 View Certificate" data-pt="📜 Ver Certificado">📜 View Certificate</a>
-                    </div>
-                </div>
-
-                <!-- Certificado 4: UP Formação Contínua e RH -->
-                <div class="card">
-                    <div>
-                        <div class="card-header">
-                            <span class="card-title" data-en="UP – Continuing Education & HR" data-pt="UP – Formação Contínua e RH">UP – Continuing Education & HR</span>
-                            <span class="card-date" data-en="Oct 15–16" data-pt="15–16 Out">Oct 15–16</span>
-                        </div>
-                        <div class="card-subtitle">Exponor – Feira Internacional do Porto</div>
-                        <p data-en="Certificate of Participation in the UP Continuing Education and Human Resources summit held at Exponor, Porto." data-pt="Certificado de Participação no evento UP - Formação Contínua e Recursos Humanos, realizado na Exponor, Porto.">Certificate of Participation in the UP Continuing Education and Human Resources summit held at Exponor, Porto.</p>
-                    </div>
-                    <div class="proof-group">
-                        <a href="docs/up_exponor_event.pdf" class="proof-btn" target="_blank" data-en="📜 View Certificate" data-pt="📜 Ver Certificado">📜 View Certificate</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 4. COMPETÊNCIAS -->
-        <section id="skills" class="section">
-            <div class="section-header">
-                <h2 data-en="⚡ Technical Skills" data-pt="⚡ Competências Técnicas">⚡ Technical Skills</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="card">
-                <div class="skill-box">
-                    <div class="skill-box-title" data-en="Programming Languages" data-pt="Linguagens de Programação">Programming Languages</div>
-                    <div class="tags">
-                        <span class="tag">Kotlin</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">C / C++</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <div class="skill-box-title" data-en="Web & Mobile Development" data-pt="Desenvolvimento Web e Mobile">Web & Mobile Development</div>
-                    <div class="tags">
-                        <span class="tag">Android Studio</span>
-                        <span class="tag">XML</span>
-                        <span class="tag">HTML5</span>
-                        <span class="tag">CSS3</span>
-                        <span class="tag">JavaScript</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <div class="skill-box-title" data-en="Backend, Databases & Architecture" data-pt="Backend, Bases de Dados e Arquitetura">Backend, Databases & Architecture</div>
-                    <div class="tags">
-                        <span class="tag">SQL</span>
-                        <span class="tag">Supabase</span>
-                        <span class="tag">Firebase / Firestore</span>
-                        <span class="tag" data-en="Software Architecture" data-pt="Arquitetura de Software">Software Architecture</span>
-                    </div>
-                </div>
-
-                <div class="skill-box" style="margin-bottom: 0;">
-                    <div class="skill-box-title" data-en="Design, Media & Tools" data-pt="Design, Multimédia e Ferramentas">Design, Media & Tools</div>
-                    <div class="tags">
-                        <span class="tag">UI / UX Design (HCI)</span>
-                        <span class="tag">Git & GitHub</span>
-                        <span class="tag" data-en="Video Editing" data-pt="Edição de Vídeo">Video Editing</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. PASSATEMPOS, LIDERANÇA E IDIOMAS -->
-        <section id="activities" class="section">
-            <div class="section-header">
-                <h2 data-en="🚀 Extracurricular Activities & Hobbies" data-pt="🚀 Atividades Extracurriculares e Passatempos">🚀 Extracurricular Activities & Hobbies</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="grid-2" style="margin-bottom: 50px;">
-                
-                <!-- BeeHOF Esports (COM LINKS DO INSTAGRAM E X) -->
-                <div class="card">
-                    <div>
-                        <div class="card-title" data-en="🎬 Video Editor & Staff Member" data-pt="🎬 Editor de Vídeo e Membro da Staff">🎬 Video Editor & Staff Member</div>
-                        <div class="card-subtitle">BeeHOF Esports Team</div>
-                        <p data-en="Producing and editing digital video content, managing multimedia assets, and supporting operational and team management activities within the competitive esports scene." data-pt="Produção e edição de conteúdo de vídeo digital, gestão de recursos multimédia e apoio nas operações e gestão de equipa no cenário competitivo de esports.">Producing and editing digital video content, managing multimedia assets, and supporting operational and team management activities within the competitive esports scene.</p>
-                    </div>
-                    <div class="proof-group">
-                        <a href="https://www.instagram.com/beehof_esports/" class="proof-btn" target="_blank">📸 Instagram</a>
-                        <a href="https://x.com/beehof_esports?s=20" class="proof-btn" target="_blank">🐦 X (Twitter)</a>
-                    </div>
-                </div>
-
-                <!-- Treinador de Futebol -->
-                <div class="card">
-                    <div>
-                        <div class="card-title" data-en="⚽ Youth Football Coach (U-11)" data-pt="⚽ Treinador de Futebol (Sub-11)">⚽ Youth Football Coach (U-11)</div>
-                        <div class="card-subtitle">GD Delães</div>
-                        <p data-en="Practicing daily leadership, team management, pedagogy, and clear communication with young athletes on and off the pitch." data-pt="Exercício diário de liderança, gestão de equipa, pedagogia e comunicação clara com jovens atletas dentro e fora de campo.">Practicing daily leadership, team management, pedagogy, and clear communication with young athletes on and off the pitch.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- IDIOMAS -->
-            <div class="section-header">
-                <h2 data-en="🌍 Languages" data-pt="🌍 Idiomas">🌍 Languages</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="grid-2">
-                <div class="card">
-                    <div>
-                        <div class="card-title" data-en="Portuguese" data-pt="Português">Portuguese</div>
-                        <div class="card-subtitle" style="margin-bottom:0;" data-en="Native Speaker" data-pt="Língua Materna">Native Speaker</div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <div class="card-title" data-en="English" data-pt="Inglês">English</div>
-                        <div class="card-subtitle" data-en="Advanced / Proficient" data-pt="Avançado / Proficiente">Advanced / Proficient</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. CONTACTOS -->
-        <section id="contact" class="section">
-            <div class="section-header">
-                <h2 data-en="📬 Get In Touch" data-pt="📬 Contactos">📬 Get In Touch</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="card">
-                <p data-en="Interested in collaborating or have an open role? Feel free to reach out directly:" data-pt="Interessado em colaborar ou tens uma oportunidade em aberto? Entra em contacto diretamente:">Interested in collaborating or have an open role? Feel free to reach out directly:</p>
-                <div class="grid-2" style="margin-top: 15px;">
-                    <div>
-                        <p><strong>✉️ Email:</strong><br><a href="mailto:zepedromachado021@gmail.com" style="color: var(--accent); text-decoration: none;">zepedromachado021@gmail.com</a></p>
-                        <p><strong data-en="📞 Phone:" data-pt="📞 Telemóvel:">📞 Phone:</strong><br><a href="tel:+351914594869" style="color: var(--accent); text-decoration: none;">+351 914 594 869</a></p>
-                    </div>
-                    <div>
-                        <p><strong>💻 GitHub:</strong><br><a href="https://github.com/JoseMachado21" target="_blank" style="color: var(--accent); text-decoration: none;">github.com/JoseMachado21</a></p>
-                        <p><strong>🔗 LinkedIn:</strong><br><a href="https://linkedin.com/in/jose-machado-282b88334" target="_blank" style="color: var(--accent); text-decoration: none;">linkedin.com/in/jose-machado-282b88334</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top">José Machado</a>
+      <nav aria-label="Main navigation"><a class="" href="#projects">Projects</a><a class="" href="#experience">Experience</a><a class="" href="#skills">Skills</a><a class="" href="#contact">Contact</a></nav>
+      <div class="nav-tools">
+        <a class="nav-control language" href="pt.html" hreflang="pt-PT" lang="pt-PT" aria-label="Versão em português">PT</a>
+        <button type="button" class="nav-control" id="theme" data-light="Light theme" data-dark="Dark theme" hidden>Light theme</button>
+      </div>
     </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="hero-name">José Machado</p>
+        <h1 id="headline">Junior Software Engineer</h1>
+        <p class="hero-stack">C# · .NET · Java · Kotlin · Python</p>
+        <p class="intro">Computer Engineering graduate with professional experience in end-to-end software development. My technical skills include C#, .NET, Java, Kotlin and Python, alongside mobile and web development, REST API integration, databases, architecture and automated testing. My interests include backend, full-stack development and artificial intelligence.</p>
+        <div class="actions hero-actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button outline" href="docs/cv.pdf" download="Jose_Machado_CV.pdf">Download CV</a>
+          <a class="button outline" href="#contact">Contact Me</a>
+        </div>
+        <div class="socials"><a class="text-link" href="https://github.com/JoseMachado21">GitHub</a><a class="text-link" href="https://linkedin.com/in/jose-machado-282b88334">LinkedIn</a></div>
+      </div>
+      <div class="portrait"><img src="assets/profile.webp" width="640" height="640" alt="Portrait of José Machado" fetchpriority="high"></div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-heading"><h2 id="projects-heading">Featured Projects</h2><div class="project-grid"><article id="inventory" class="card project" aria-labelledby="inventory-heading">
+  <div class="project-content">
+    <p class="eyebrow">Professional project</p>
+    <h3 id="inventory-heading">Inventory Management Application</h3>
+    <p>LZ Soluções de Higiene needed a tailored application to manage stock and inventory. I led end-to-end Android development.</p>
+    <ul class="checks"><li>User interface and application logic for inventory workflows.</li><li>REST API integration and cloud database architecture.</li><li>Version control throughout development.</li></ul>
+    <ul class="tags" role="list"><li class="tag">Android SDK</li><li class="tag">REST APIs</li><li class="tag">API Integration</li><li class="tag">UI/UX Design</li></ul>
 
-    <footer data-en="© 2026 José Machado • Built with HTML/CSS & Hosted on GitHub Pages" data-pt="© 2026 José Machado • Desenvolvido com HTML/CSS e Alojado no GitHub Pages">
-        © 2026 José Machado • Built with HTML/CSS & Hosted on GitHub Pages
-    </footer>
+  </div>
+</article><article id="relivethepast" class="card project project-gallery" aria-labelledby="relivethepast-heading">
+  <div class="project-content">
+    <p class="eyebrow">Academic project · Software Engineering</p>
+    <h3 id="relivethepast-heading">ReliveThePast</h3>
+    <p>An Android application for exploring cultural heritage on a map. Its modular client–server architecture separates the interface, application logic and external services.</p>
+    <ul class="checks"><li>Geolocation and point-of-interest exploration with Google Maps and Google Places.</li><li>Authentication and cloud data persistence with Firebase.</li><li>XML layouts with Material Design, automated unit tests with JUnit and integration tests.</li></ul>
+    <ul class="tags" role="list"><li class="tag">Kotlin</li><li class="tag">Android SDK</li><li class="tag">Firebase</li><li class="tag">JUnit</li><li class="tag">XML</li><li class="tag">Material Design</li></ul>
+    <div class="actions project-actions"><a class="button outline" href="docs/ReliveThePast.pdf">Academic report (PDF)</a></div>
+  </div><figure class="screens"><img src="assets/relive-map.webp" width="340" height="683" alt="Map of points of interest" loading="lazy" decoding="async"><img src="assets/relive-detail.webp" width="340" height="686" alt="Point-of-interest details" loading="lazy" decoding="async"><figcaption>Screenshots from the academic report</figcaption></figure>
+</article><article id="portfolio" class="card project" aria-labelledby="portfolio-heading">
+  <div class="project-content">
+    <p class="eyebrow">Web project</p>
+    <h3 id="portfolio-heading">Personal Portfolio</h3>
+    <p>A bilingual static site for showcasing projects, experience and supporting documents, published on GitHub Pages.</p>
+    <ul class="checks"><li>Responsive design with light and dark themes.</li><li>Portuguese and English pages with semantic HTML and language-specific metadata.</li></ul>
+    <ul class="tags" role="list"><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">GitHub</li></ul>
+    <div class="actions project-actions"><a class="button outline" href="https://github.com/JoseMachado21/JoseMachado21.github.io">View source on GitHub</a><a class="button outline" href="#top">View portfolio</a></div>
+  </div>
+</article></div></section>
+    <section class="section" id="experience" aria-labelledby="experience-heading"><h2 id="experience-heading">Professional Experience</h2><article class="card timeline">
+  <p class="eyebrow">Sep 2025 – Apr 2026</p>
+  <h3>Software Developer</h3>
+  <p class="organization">LZ Soluções de Higiene · Vila das Aves, Portugal</p>
+  <ul class="checks"><li>Led the development of a tailored Android application for company stock and inventory management.</li><li>Designed the UI/UX and implemented the application logic for inventory workflows.</li><li>Integrated REST APIs, designed the cloud database architecture and managed version control throughout development.</li></ul>
+  <ul class="tags" role="list"><li class="tag">Android SDK</li><li class="tag">REST APIs</li><li class="tag">API Integration</li><li class="tag">UI/UX Design</li></ul>
 
-    <!-- SCRIPTS: TEMA, TRADUTOR E ANIMAÇÃO DE PARTÍCULAS -->
-    <script>
-        let currentLang = 'en';
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const btn = document.getElementById('themeBtn');
-            if (html.getAttribute('data-theme') === 'dark') {
-                html.setAttribute('data-theme', 'light');
-                btn.innerHTML = currentLang === 'en' ? '🌙 Dark' : '🌙 Escuro';
-            } else {
-                html.setAttribute('data-theme', 'dark');
-                btn.innerHTML = currentLang === 'en' ? '☀️ Light' : '☀️ Claro';
-            }
-        }
-
-        function toggleLang() {
-            currentLang = currentLang === 'en' ? 'pt' : 'en';
-            document.documentElement.lang = currentLang;
-            
-            const langBtn = document.getElementById('langBtn');
-            langBtn.innerHTML = currentLang === 'en' ? '🇵🇹 PT' : '🇬🇧 EN';
-
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const themeBtn = document.getElementById('themeBtn');
-            if (isDark) {
-                themeBtn.innerHTML = currentLang === 'en' ? '☀️ Light' : '☀️ Claro';
-            } else {
-                themeBtn.innerHTML = currentLang === 'en' ? '🌙 Dark' : '🌙 Escuro';
-            }
-
-            const elements = document.querySelectorAll('[data-en][data-pt]');
-            elements.forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${currentLang}`);
-            });
-        }
-
-        // ANIMAÇÃO DO FUNDO DE PARTÍCULAS E LINHAS TÉCNICAS
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        const mouse = { x: null, y: null, radius: 140 };
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-
-        window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            initParticles();
-        }
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.7;
-                this.vy = (Math.random() - 0.5) * 0.7;
-                this.size = Math.random() * 1.8 + 1;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw(dotColor) {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = dotColor;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.floor((canvas.width * canvas.height) / 11000), 110);
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const dotColor = isDark ? 'rgba(125, 211, 252, 0.7)' : 'rgba(2, 132, 199, 0.5)';
-            const baseLineRgb = isDark ? '125, 211, 252' : '2, 132, 199';
-
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw(dotColor);
-
-                // Ligações entre partículas próximas
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 135) {
-                        const opacity = (1 - dist / 135) * (isDark ? 0.28 : 0.2);
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${baseLineRgb}, ${opacity})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-
-                // Ligação interativa com o cursor do rato
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = particles[i].x - mouse.x;
-                    const dy = particles[i].y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        const opacity = (1 - dist / mouse.radius) * 0.45;
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${baseLineRgb}, ${opacity})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-        animateParticles();
-    </script>
-
+</article></section>
+    <section class="section" id="skills" aria-labelledby="skills-heading"><h2 id="skills-heading">Technical Skills</h2><div class="skill-grid"><div class="card skill-card"><h3>Programming Languages</h3><ul class="tags" role="list"><li class="tag featured-tag"><img src="assets/icons/csharp.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> C#</li><li class="tag featured-tag"><img src="assets/icons/java.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Java</li><li class="tag featured-tag"><img src="assets/icons/kotlin.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Kotlin</li><li class="tag featured-tag"><img src="assets/icons/python.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Python</li><li class="tag"><img src="assets/icons/c.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> C</li><li class="tag"><img src="assets/icons/cplusplus.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> C++</li><li class="tag"><img src="assets/icons/javascript.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> JavaScript</li></ul></div><div class="card skill-card"><h3>Frameworks &amp; Development</h3><ul class="tags" role="list"><li class="tag featured-tag"><img src="assets/icons/dotnet.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> .NET</li><li class="tag"><img src="assets/icons/android.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Android SDK</li><li class="tag"><img src="assets/icons/html5.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> HTML5</li><li class="tag"><img src="assets/icons/css3.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> CSS3</li><li class="tag"><img src="assets/icons/xml.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> XML</li></ul></div><div class="card skill-card"><h3>Backend &amp; Databases</h3><ul class="tags" role="list"><li class="tag">REST APIs</li><li class="tag">API Integration</li><li class="tag">SQL</li><li class="tag">NoSQL</li><li class="tag"><img src="assets/icons/supabase.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Supabase</li><li class="tag"><img src="assets/icons/firebase.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Firebase</li><li class="tag"><img src="assets/icons/firebase.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Firestore</li></ul></div><div class="card skill-card"><h3>Software Engineering</h3><ul class="tags" role="list"><li class="tag">Object-Oriented Programming (OOP)</li><li class="tag">Software Architecture</li><li class="tag"><img src="assets/icons/uml.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> UML</li><li class="tag">SDLC</li><li class="tag">Requirements Engineering</li><li class="tag">Data Structures &amp; Algorithms</li></ul></div><div class="card skill-card"><h3>Testing &amp; Quality Assurance</h3><ul class="tags" role="list"><li class="tag"><img src="assets/icons/junit5.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> JUnit</li><li class="tag">Unit Testing</li><li class="tag">Integration Testing</li><li class="tag">Debugging</li></ul></div><div class="card skill-card"><h3>Development Tools</h3><ul class="tags" role="list"><li class="tag"><img src="assets/icons/git.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Git</li><li class="tag"><img src="assets/icons/github.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> GitHub</li><li class="tag"><img src="assets/icons/androidstudio.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Android Studio</li><li class="tag"><img src="assets/icons/gradle.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Gradle</li><li class="tag"><img src="assets/icons/figma.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Figma</li><li class="tag">UI/UX Design</li><li class="tag"><img src="assets/icons/materialdesign.svg" width="15" height="15" alt="" loading="lazy" decoding="async"> Material Design</li></ul></div></div></section>
+    <section class="section" id="education" aria-labelledby="education-heading"><h2 id="education-heading">Education</h2><div class="card education-card">
+  <div><p class="eyebrow">Sep 2023 – Jun 2026</p>
+    <h3>Bachelor’s Degree in Computer Engineering</h3>
+    <p class="organization">Universidade Lusófona do Porto</p>
+    <a class="button outline" href="docs/diploma_licenciatura.pdf">View degree diploma (PDF)</a>
+  </div>
+  <p class="grade"><strong>17/20</strong><span>Final Degree Project</span></p>
+</div></section>
+    <section class="section secondary-section" id="certificates" aria-labelledby="certificates-heading"><h2 id="certificates-heading">Certifications &amp; Conferences</h2><ul class="card certificate-list" role="list"><li><h3>NDC Porto 2023 – Volunteer Crew</h3><p>18–20 Oct 2023 · NDC Conferences</p><a class="text-link" href="docs/ndc_porto_2023.pdf" aria-label="View certificate for NDC Porto 2023 – Volunteer Crew">View certificate (PDF)</a></li><li><h3>UP LAB: AI Without Limits in Business</h3><p>16 Oct · Exponor</p><a class="text-link" href="docs/up_lab_ai_companies.pdf" aria-label="View certificate for UP LAB: AI Without Limits in Business">View certificate (PDF)</a></li><li><h3>UP LAB: AI and Value Redefinition</h3><p>16 Oct · Exponor</p><a class="text-link" href="docs/up_lab_ai_tourism.pdf" aria-label="View certificate for UP LAB: AI and Value Redefinition">View certificate (PDF)</a></li><li><h3>UP – Continuing Education and Human Resources</h3><p>15–16 Oct · Exponor</p><a class="text-link" href="docs/up_exponor_event.pdf" aria-label="View certificate for UP – Continuing Education and Human Resources">View certificate (PDF)</a></li></ul></section>
+    <section class="section secondary-section" id="activities" aria-labelledby="activities-heading"><h2 id="activities-heading">Activities &amp; Interests</h2><div class="card compact">
+  <h3>Under-11 Football Coach · GD Delães</h3>
+  <p>Team coordination, mentoring young players and communication during training and matches.</p>
+  <ul class="tags" role="list"><li class="tag">Software Development</li><li class="tag">Artificial Intelligence</li><li class="tag">Technology</li><li class="tag">Football</li><li class="tag">Video Editing</li><li class="tag">Digital Innovation</li></ul>
+</div></section>
+    <section class="section secondary-section" id="contact" aria-labelledby="contact-heading"><h2 id="contact-heading">Contact</h2><p class="contact-languages">Portuguese (native) · English (advanced)</p><div class="actions"><a class="button outline" href="mailto:zepedromachado021@gmail.com">zepedromachado021@gmail.com</a><a class="button outline" href="tel:+351914594869">+351 914 594 869</a><a class="button outline" href="https://github.com/JoseMachado21">GitHub</a><a class="button outline" href="https://linkedin.com/in/jose-machado-282b88334">LinkedIn</a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap">© 2026 José Machado <a class="text-link" href="#top">Back to top</a></div></footer>
 </body>
 </html>
